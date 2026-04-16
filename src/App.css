@@ -1,0 +1,297 @@
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.time-display {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.next-drink {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  width: 100%;
+}
+
+.countdown-wrapper {
+  flex-grow: 1;
+}
+
+.countdown-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.next-time-exact {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+.countdown-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.time-remaining {
+  color: var(--primary);
+}
+
+.cup-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 12px 24px rgba(82, 183, 199, 0.15);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cup-container:hover {
+  transform: scale(1.05);
+}
+
+.cup-container:active {
+  transform: scale(0.95);
+}
+
+.cup-icon {
+  color: var(--primary);
+  width: 56px;
+  height: 56px;
+  position: relative;
+  z-index: 2;
+}
+
+.water-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--primary-light);
+  border-radius: 0 0 50% 50%;
+  opacity: 0.2;
+  transition: height 0.5s ease-in-out;
+}
+
+.drinking-animation {
+  animation: drinkBounce 0.6s ease-in-out;
+}
+
+@keyframes drinkBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.85) rotate(-10deg); }
+  60% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1); }
+}
+
+.progress-section {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(82, 183, 199, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-light), var(--primary));
+  border-radius: 6px;
+  transition: width 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.settings {
+  width: 100%;
+  border-top: 1px solid rgba(82, 183, 199, 0.1);
+  padding-top: 1.5rem;
+}
+
+.settings-title {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.intervals {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.interval-btn {
+  flex-grow: 1;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.interval-btn:hover {
+  background: white;
+}
+
+.interval-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(82, 183, 199, 0.3);
+}
+
+.btn-drink {
+  background: var(--primary);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 16px rgba(82, 183, 199, 0.3);
+}
+
+.btn-drink:hover {
+  background: #3BA1B1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(82, 183, 199, 0.4);
+}
+
+.btn-drink:active {
+  transform: translateY(1px);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal-icon {
+  color: var(--primary);
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.modal-desc {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@media (max-width: 480px) {
+  .card {
+    border-radius: 0;
+    min-height: 100vh;
+    justify-content: center;
+    border: none;
+  }
+}
